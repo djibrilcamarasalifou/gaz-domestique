@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaz Express - Livraison de gaz express</title>
+    <meta name="description"
+        content="Commandez votre bouteille de gaz en 3 clics avec Gaz Express. Livraison express à domicile.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <div class="logo">
+            <i class="fa-solid fa-fire-flame-curved"></i> Gaz Express
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#order">Commander</a></li>
+            <li><a href="#track">Suivi</a></li>
+        </ul>
+        <button class="btn-primary small">Mon Compte</button>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Ne tombez plus jamais en <span class="highlight">panne de gaz</span>.</h1>
+                <p>La livraison express de bouteilles de gaz à votre domicile. Commandez en 3 clics, recevez en moins
+                    d'une heure avec Gaz Express.</p>
+                <a href="#order" class="btn-primary large">Commander maintenant <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image glass-effect">
+                <div class="cylinder-illustration">
+                    <div class="cylinder-top"></div>
+                    <div class="cylinder-body">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <span>Gaz Express</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2 class="section-title">Pourquoi nous choisir ?</h2>
+            <div class="about-container glass-effect">
+                <div class="about-icon">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <p class="about-text">Votre expert en gaz depuis plus de 5 ans. Nous vous garantissons des installations
+                    certifiées et un dépannage d'urgence 7j/7.</p>
+            </div>
+        </section>
+
+        <section id="order" class="order-section">
+            <h2 class="section-title">Commander en 3 clics</h2>
+            <div class="order-container glass-effect">
+                <div class="progress-bar">
+                    <div class="step active" data-step="1">1. Bouteille</div>
+                    <div class="step" data-step="2">2. Adresse</div>
+                    <div class="step" data-step="3">3. Validation</div>
+                </div>
+
+                <form id="orderForm">
+                    <!-- Step 1: Choix -->
+                    <div class="form-step active" id="step1">
+                        <h3>Choisissez votre bouteille</h3>
+                        <div class="options-grid">
+                            <label class="option-card">
+                                <input type="radio" name="bottleSize" value="6kg" required>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-weight-hanging"></i>
+                                    <h4>Petite (6 kg)</h4>
+                                    <p>Idéal pour petit réchaud</p>
+                                    <span class="price">40 000 GNF</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="bottleSize" value="12kg" checked>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-weight-scale"></i>
+                                    <h4>Standard (12.5 kg)</h4>
+                                    <p>Pour la cuisine quotidienne</p>
+                                    <span class="price">70 000 GNF</span>
+                                </div>
+                            </label>
+                        </div>
+                        <button type="button" class="btn-primary next-btn"
+                            style="width: 100%; justify-content: center;">Suivant <i
+                                class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Step 2: Adresse -->
+                    <div class="form-step" id="step2">
+                        <h3>Où devons-nous livrer ?</h3>
+                        <div class="input-group">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="address" placeholder="Quartier, rue, repère..." required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" id="phone" placeholder="Numéro de téléphone" required>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn-secondary prev-btn"><i
+                                    class="fa-solid fa-chevron-left"></i> Retour</button>
+                            <button type="button" class="btn-primary next-btn">Suivant <i
+                                    class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Validation -->
+                    <div class="form-step" id="step3">
+                        <h3>Récapitulatif</h3>
+                        <div class="summary-box">
+                            <p><strong>Bouteille :</strong> <span id="summary-bottle">-</span></p>
+                            <p><strong>Prix :</strong> <span id="summary-price">-</span></p>
+                            <p><strong>Adresse :</strong> <span id="summary-address">-</span></p>
+                            <p><strong>Téléphone :</strong> <span id="summary-phone">-</span></p>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn-secondary prev-btn"><i
+                                    class="fa-solid fa-chevron-left"></i> Retour</button>
+                            <button type="submit" class="btn-primary confirm-btn">Confirmer la commande <i
+                                    class="fa-solid fa-check"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="track" class="tracking-section" style="display: none;">
+            <h2 class="section-title">Suivi de livraison</h2>
+            <div class="tracking-container glass-effect">
+                <div class="tracking-status">
+                    <div class="status-icon pulse">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 id="tracking-text">En route vers votre domicile...</h3>
+                    <p>Temps estimé : <span class="highlight">15 min</span></p>
+                </div>
+                <div class="map-placeholder">
+                    <!-- Simulate a map UI -->
+                    <div class="map-marker delivery"></div>
+                    <div class="map-marker home"></div>
+                    <svg class="map-route" viewBox="0 0 200 100" preserveAspectRatio="none"
+                        style="width: 100%; height: 100%; position: absolute; top:0; left:0;">
+                        <path d="M 20 20 Q 100 80 180 80" fill="transparent" stroke="var(--primary)" stroke-width="2"
+                            stroke-dasharray="10" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i> Commande validée avec succès !
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
